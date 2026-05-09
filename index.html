@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REX Trade — Trade Like a King</title>
+  <meta name="description" content="AI-powered trading intelligence for Forex, Crypto, and Stocks. Elite signals, real-time sentiment, and portfolio management — built for Kings." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-crown">👑</div>
+      <div>
+        <div class="nav-wordmark">REX <span>Trade</span></div>
+        <div class="nav-tagline">Trade like a King</div>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <button class="nav-link active" data-section="home" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</button>
+      <button class="nav-link" data-section="dashboard" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">Dashboard</button>
+      <button class="nav-link" data-section="portfolio" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Portfolio</button>
+      <button class="nav-link" data-section="pricing" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Pricing</button>
+    </div>
+
+    <button class="btn btn-gold btn-sm nav-cta" onclick="openPaywall('knight')">Start Free</button>
+
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu">
+    <button class="mobile-link" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</button>
+    <button class="mobile-link" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">Dashboard</button>
+    <button class="mobile-link" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Portfolio</button>
+    <button class="mobile-link" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Pricing</button>
+    <button class="mobile-link gold-link" onclick="openPaywall('knight')">Start Free →</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="home">
+  <div class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <span class="badge badge-gold">
+            <i class="ti ti-sparkles"></i>
+            AI-Powered Trading Intelligence
+          </span>
+        </div>
+        <h1>Stop trading blind.<br>Trade like a <span class="gold">King.</span></h1>
+        <p>REX Trade gives every trader elite-level AI signals, real-time sentiment analysis, and portfolio intelligence — across Forex, Crypto, and Stocks.</p>
+        <div class="hero-btns">
+          <button class="btn btn-gold" onclick="openPaywall('squire')">
+            <i class="ti ti-rocket"></i> Start for free
+          </button>
+          <button class="btn btn-outline" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">
+            <i class="ti ti-layout-dashboard"></i> View dashboard
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-val">3+</div>
+            <div class="hero-stat-lbl">Markets</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">95%</div>
+            <div class="hero-stat-lbl">AI-powered</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">24/7</div>
+            <div class="hero-stat-lbl">Live signals</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">87%</div>
+            <div class="hero-stat-lbl">Accuracy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <!-- Duplicated for infinite scroll -->
+      <div class="ticker-item"><span class="ticker-pair">EUR/USD</span><span class="ticker-price">1.0842</span><span class="ticker-chg up">+0.18%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">BTC/USD</span><span class="ticker-price">$97,420</span><span class="ticker-chg up">+2.41%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">AAPL</span><span class="ticker-price">$189.2</span><span class="ticker-chg up">+1.32%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">GBP/USD</span><span class="ticker-price">1.2731</span><span class="ticker-chg dn">-0.07%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">ETH/USD</span><span class="ticker-price">$3,218</span><span class="ticker-chg up">+1.87%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">TSLA</span><span class="ticker-price">$174.3</span><span class="ticker-chg dn">-2.14%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">USD/JPY</span><span class="ticker-price">154.32</span><span class="ticker-chg up">+0.22%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">SOL/USD</span><span class="ticker-price">$172.4</span><span class="ticker-chg dn">-0.93%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">NVDA</span><span class="ticker-price">$924.3</span><span class="ticker-chg dn">-1.12%</span></div>
+      <div class="ticker-dot"></div>
+      <!-- Duplicate -->
+      <div class="ticker-item"><span class="ticker-pair">EUR/USD</span><span class="ticker-price">1.0842</span><span class="ticker-chg up">+0.18%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">BTC/USD</span><span class="ticker-price">$97,420</span><span class="ticker-chg up">+2.41%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">AAPL</span><span class="ticker-price">$189.2</span><span class="ticker-chg up">+1.32%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">GBP/USD</span><span class="ticker-price">1.2731</span><span class="ticker-chg dn">-0.07%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">ETH/USD</span><span class="ticker-price">$3,218</span><span class="ticker-chg up">+1.87%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">TSLA</span><span class="ticker-price">$174.3</span><span class="ticker-chg dn">-2.14%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">USD/JPY</span><span class="ticker-price">154.32</span><span class="ticker-chg up">+0.22%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">SOL/USD</span><span class="ticker-price">$172.4</span><span class="ticker-chg dn">-0.93%</span></div>
+      <div class="ticker-dot"></div>
+      <div class="ticker-item"><span class="ticker-pair">NVDA</span><span class="ticker-price">$924.3</span><span class="ticker-chg dn">-1.12%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FEATURES
+══════════════════════════════════════════ -->
+<section class="section" style="background: var(--black-2);">
+  <div class="container">
+    <div class="section-header animate-up">
+      <span class="badge badge-gold"><i class="ti ti-brain"></i> What REX does</span>
+      <h2>Everything you need to<br><span class="gold">dominate the markets.</span></h2>
+      <p>Not just signals. A full trading intelligence engine that thinks, explains, and adapts with you.</p>
+    </div>
+    <div class="features-grid">
+      <div class="card feature-card animate-up">
+        <div class="feature-icon"><i class="ti ti-robot"></i></div>
+        <h3>AI Trade Signals</h3>
+        <p>Buy, sell, or hold — with confidence scores and full AI reasoning behind every call. No black boxes. You understand every move.</p>
+      </div>
+      <div class="card feature-card animate-up">
+        <div class="feature-icon"><i class="ti ti-news"></i></div>
+        <h3>News Sentiment Scanner</h3>
+        <p>REX reads the market news in real time, labels it bullish, bearish, or neutral, and factors it into every signal it generates.</p>
+      </div>
+      <div class="card feature-card animate-up">
+        <div class="feature-icon"><i class="ti ti-chart-bar"></i></div>
+        <h3>Market Sentiment</h3>
+        <p>See exactly how the market is feeling — across Forex, Crypto, and Stocks — with live sentiment breakdowns updated continuously.</p>
+      </div>
+      <div class="card feature-card animate-up">
+        <div class="feature-icon"><i class="ti ti-wallet"></i></div>
+        <h3>Portfolio Tracker</h3>
+        <p>Track all your open positions in one place. REX monitors your P&L and tells you which trades are working and which ones to cut.</p>
+      </div>
+      <div class="card feature-card animate-up">
+        <div class="feature-icon"><i class="ti ti-history"></i></div>
+        <h3>Strategy Backtester</h3>
+        <p>Test any strategy against years of historical data before risking real money. Know what works before the market opens.</p>
+      </div>
+      <div class="card feature-card animate-up">
+        <div class="feature-icon"><i class="ti ti-adjustments"></i></div>
+        <h3>Adaptive Intelligence</h3>
+        <p>REX learns your trading style over time — adjusting signal strength, risk thresholds, and insights based on how you actually trade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     DASHBOARD PREVIEW
+══════════════════════════════════════════ -->
+<section id="dashboard" class="section">
+  <div class="container">
+    <div class="section-header animate-up">
+      <span class="badge badge-gold"><i class="ti ti-layout-dashboard"></i> Live Dashboard</span>
+      <h2>Your <span class="gold">war room.</span><br>Always open.</h2>
+      <p>Switch between markets in one tap. REX keeps every signal, chart, and insight ready the moment you need it.</p>
+    </div>
+
+    <div class="dash-preview animate-up">
+      <div class="dash-bar">
+        <div class="dash-dot" style="background:#e24b4a;"></div>
+        <div class="dash-dot" style="background:#c9a84c;"></div>
+        <div class="dash-dot" style="background:#1d9e75;"></div>
+        <div class="dash-tabs">
+          <button class="dash-tab on mkt-tab" onclick="switchMarket('forex', this)">Forex</button>
+          <button class="dash-tab mkt-tab" onclick="switchMarket('crypto', this)">Crypto</button>
+          <button class="dash-tab mkt-tab" onclick="switchMarket('stocks', this)">Stocks</button>
+        </div>
+        <div class="dash-live">
+          <span class="live-dot"></span> Live
+        </div>
+      </div>
+
+      <div class="dash-body">
+        <div class="dash-metrics" id="dash-metrics">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="dash-row" style="margin-bottom:16px;">
+          <div class="dash-card-inner">
+            <div class="dash-card-title"><i class="ti ti-robot"></i> AI Signals</div>
+            <div id="dash-signals"></div>
+          </div>
+          <div class="dash-card-inner">
+            <div class="dash-card-title"><i class="ti ti-mood-happy"></i> Market Sentiment</div>
+            <div id="dash-sentiment"></div>
+            <div style="margin-top:12px; padding:10px 12px; background:rgba(201,168,76,0.07); border-left:2px solid var(--gold); border-radius:0 6px 6px 0; font-size:12px; color:var(--white-dim); line-height:1.6;" id="dash-insight"></div>
+          </div>
+        </div>
+
+        <div class="dash-card-inner" style="margin-bottom:16px;">
+          <div class="dash-card-title"><i class="ti ti-news"></i> AI News Scanner</div>
+          <div id="dash-news" style="display:flex; flex-direction:column; gap:8px; margin-top:4px;"></div>
+        </div>
+
+        <div class="dash-card-inner">
+          <div class="dash-card-title"><i class="ti ti-chart-line"></i> Price Trend (12h)</div>
+          <div style="height:180px; margin-top:8px;">
+            <canvas id="trend-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PORTFOLIO TRACKER
+══════════════════════════════════════════ -->
+<section id="portfolio" class="section" style="background:var(--black-2);">
+  <div class="container">
+    <div class="section-header animate-up">
+      <span class="badge badge-gold"><i class="ti ti-wallet"></i> Portfolio Tracker</span>
+      <h2>Know exactly<br><span class="gold">where you stand.</span></h2>
+      <p>Every open position. Every P&L. Every AI recommendation — in one clean view.</p>
+    </div>
+
+    <div class="port-hero animate-up">
+      <div>
+        <h3 style="font-size:clamp(1.4rem,3vw,2rem); margin-bottom:14px;">Your money, tracked<br>to the last pip.</h3>
+        <p style="color:var(--white-dim); font-size:14px; line-height:1.7;">REX monitors every position you enter and gives you live AI analysis on what's working, what's bleeding, and where to move next. No spreadsheets. No guessing.</p>
+        <div class="port-stats">
+          <div class="port-stat">
+            <div class="ps-label">Total Value</div>
+            <div class="ps-val gold">$12,840</div>
+          </div>
+          <div class="port-stat">
+            <div class="ps-label">All-time Return</div>
+            <div class="ps-val up">+18.4%</div>
+          </div>
+          <div class="port-stat">
+            <div class="ps-label">Today's Change</div>
+            <div class="ps-val up">+2.1%</div>
+          </div>
+          <div class="port-stat">
+            <div class="ps-label">Open Positions</div>
+            <div class="ps-val">7</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="height:220px; max-width:280px; margin:0 auto;">
+          <canvas id="portfolio-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="card animate-up" style="padding:0; overflow:hidden;">
+      <div style="padding:20px 24px; border-bottom:0.5px solid var(--border-dim);">
+        <div style="font-size:13px; font-weight:500; color:var(--white-dim); display:flex; align-items:center; gap:6px;">
+          <i class="ti ti-list"></i> Open Positions
+        </div>
+      </div>
+      <div class="port-table-wrap" style="padding:0 8px 8px;">
+        <table class="port-table">
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Market</th>
+              <th>Entry</th>
+              <th>Current</th>
+              <th>P&amp;L</th>
+              <th>AI Rec</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:500;">EUR/USD</td>
+              <td><span class="badge badge-neutral" style="font-size:10px;">Forex</span></td>
+              <td class="muted">1.0790</td>
+              <td>1.0842</td>
+              <td class="up">+$124</td>
+              <td><span class="sig-pill sig-hold">Hold</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;">BTC/USD</td>
+              <td><span class="badge badge-warning" style="font-size:10px;">Crypto</span></td>
+              <td class="muted">$91,200</td>
+              <td>$97,420</td>
+              <td class="up">+$622</td>
+              <td><span class="sig-pill sig-buy">Buy more</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;">AAPL</td>
+              <td><span class="badge badge-neutral" style="font-size:10px;">Stocks</span></td>
+              <td class="muted">$178.4</td>
+              <td>$189.2</td>
+              <td class="up">+$108</td>
+              <td><span class="sig-pill sig-hold">Hold</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;">TSLA</td>
+              <td><span class="badge badge-neutral" style="font-size:10px;">Stocks</span></td>
+              <td class="muted">$182.0</td>
+              <td>$174.3</td>
+              <td class="dn">-$77</td>
+              <td><span class="sig-pill sig-sell">Exit now</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;">ETH/USD</td>
+              <td><span class="badge badge-warning" style="font-size:10px;">Crypto</span></td>
+              <td class="muted">$3,010</td>
+              <td>$3,218</td>
+              <td class="up">+$208</td>
+              <td><span class="sig-pill sig-hold">Hold</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;">GBP/USD</td>
+              <td><span class="badge badge-neutral" style="font-size:10px;">Forex</span></td>
+              <td class="muted">1.2780</td>
+              <td>1.2731</td>
+              <td class="dn">-$49</td>
+              <td><span class="sig-pill sig-sell">Exit now</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;">SOL/USD</td>
+              <td><span class="badge badge-warning" style="font-size:10px;">Crypto</span></td>
+              <td class="muted">$168.0</td>
+              <td>$172.4</td>
+              <td class="up">+$44</td>
+              <td><span class="sig-pill sig-hold">Hold</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:16px 24px; border-top:0.5px solid var(--border-dim); display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:13px; color:var(--white-dim);">Net P&amp;L (all positions)</span>
+        <span style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--success);">+$980</span>
+      </div>
+    </div>
+
+    <div class="ai-analysis-box animate-up" style="margin-top:20px;">
+      <div class="ai-analysis-label" style="display:flex;align-items:center;justify-content:space-between;">
+        <span><i class="ti ti-sparkles"></i> REX AI Portfolio Analysis</span>
+        <span style="font-size:11px;color:var(--white-dim);">Health: <strong id="portfolio-health" style="color:var(--gold);">—</strong></span>
+      </div>
+      <div class="ai-analysis-text" id="ai-portfolio-analysis" style="margin-bottom:16px;">
+        REX AI is analyzing your portfolio...
+      </div>
+      <div style="font-size:11px;font-weight:500;color:var(--white-dimmer);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">AI Recommendations</div>
+      <div id="ai-recommendations"></div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;" class="animate-up">
+      <button class="btn btn-gold" onclick="openPaywall('knight')">
+        <i class="ti ti-wallet"></i> Track your portfolio
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PRICING
+══════════════════════════════════════════ -->
+<section id="pricing" class="section">
+  <div class="container">
+    <div class="section-header animate-up">
+      <span class="badge badge-gold"><i class="ti ti-crown"></i> Pricing</span>
+      <h2>Choose your <span class="gold">tier.</span></h2>
+      <p>Start free. Upgrade when you're ready to trade like a King. No contracts, cancel anytime.</p>
+    </div>
+
+    <div class="pricing-grid animate-up">
+
+      <!-- Squire -->
+      <div class="price-card">
+        <div class="price-tier-name">Squire</div>
+        <div class="price-amount">$0 <span>/month</span></div>
+        <div class="price-desc">Get started with core AI signals and market sentiment. No card required.</div>
+        <div class="price-feats">
+          <div class="price-feat"><i class="ti ti-check check"></i> Basic buy/sell/hold signals</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Market sentiment bars</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> All 3 markets (Forex, Crypto, Stocks)</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> News scanner (5 articles/day)</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Live price ticker</div>
+          <div class="price-feat locked"><i class="ti ti-lock lock"></i> Portfolio tracker</div>
+          <div class="price-feat locked"><i class="ti ti-lock lock"></i> AI reasoning engine</div>
+          <div class="price-feat locked"><i class="ti ti-lock lock"></i> Trade alerts</div>
+          <div class="price-feat locked"><i class="ti ti-lock lock"></i> Strategy backtester</div>
+        </div>
+        <button class="btn btn-outline btn-full" onclick="openPaywall('squire')">Get started free</button>
+      </div>
+
+      <!-- Knight (featured) -->
+      <div class="price-card featured">
+        <div class="featured-ribbon">Popular</div>
+        <div class="price-tier-name gold">Knight</div>
+        <div class="price-amount">$19 <span>/month</span></div>
+        <div class="price-desc">Advanced signals, alerts, and portfolio tracking for serious traders ready to level up.</div>
+        <div class="price-feats">
+          <div class="price-feat"><i class="ti ti-check check"></i> Everything in Squire</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Advanced signal confidence scores</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Real-time trade alerts (email + push)</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Full portfolio tracker</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Unlimited news scanner</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> AI market insight per session</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Multi-market dashboard</div>
+          <div class="price-feat locked"><i class="ti ti-lock lock"></i> Strategy backtester</div>
+          <div class="price-feat locked"><i class="ti ti-lock lock"></i> AI portfolio manager</div>
+        </div>
+        <button class="btn btn-gold btn-full" onclick="openPaywall('knight')">Upgrade to Knight</button>
+      </div>
+
+      <!-- King -->
+      <div class="price-card">
+        <div class="price-tier-name" style="display:flex; align-items:center; gap:8px;">King <span style="font-size:18px;">👑</span></div>
+        <div class="price-amount">$49 <span>/month</span></div>
+        <div class="price-desc">The full REX experience. Dominate every market, every session. Built for Kings.</div>
+        <div class="price-feats">
+          <div class="price-feat"><i class="ti ti-check check"></i> Everything in Knight</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> AI reasoning — full signal explanations</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Strategy backtester</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> AI portfolio manager</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Custom strategy builder</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Priority AI insights (updated hourly)</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Adaptive trading style engine</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Early access to all new features</div>
+          <div class="price-feat"><i class="ti ti-check check"></i> Priority support</div>
+        </div>
+        <button class="btn btn-outline btn-full" onclick="openPaywall('king')">Claim your crown</button>
+      </div>
+
+    </div>
+
+    <p style="text-align:center; font-size:12px; color:var(--white-dimmer); margin-top:24px;">
+      All prices in USD. No hidden fees. Cancel anytime.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CTA
+══════════════════════════════════════════ -->
+<div class="cta-section animate-up">
+  <div class="container">
+    <h2>Ready to trade<br><span class="gold">like a King?</span></h2>
+    <p>Join thousands of traders using REX to make smarter, faster, AI-powered decisions every day.</p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn btn-gold" onclick="openPaywall('squire')">
+        <i class="ti ti-rocket"></i> Start for free
+      </button>
+      <button class="btn btn-outline" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+        View plans
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand-text">
+        <div class="footer-logo">
+          <div class="nav-crown" style="width:32px;height:32px;font-size:16px;">👑</div>
+          <div class="nav-wordmark" style="font-size:18px;">REX <span>Trade</span></div>
+        </div>
+        <p>AI-powered trading intelligence for Forex, Crypto, and Stocks. Built for Kings who trade with precision.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#" onclick="openPaywall('king')">King Plan</a>
+      </div>
+      <div class="footer-col">
+        <h4>Markets</h4>
+        <a href="#">Forex</a>
+        <a href="#">Crypto</a>
+        <a href="#">Stocks</a>
+        <a href="#">Signals</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 REX Trade. All rights reserved.</p>
+      <p style="color:var(--gold); font-size:11px; letter-spacing:.06em;">TRADE LIKE A KING</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     PAYWALL MODAL
+══════════════════════════════════════════ -->
+<div class="paywall-overlay" id="paywall-overlay">
+  <div class="paywall-modal">
+    <button class="paywall-close" onclick="closePaywall()">✕</button>
+    <div class="paywall-crown">👑</div>
+    <h2>Upgrade your reign</h2>
+    <p>Choose a plan and start trading with the edge only REX can give you.</p>
+
+    <div class="paywall-plans">
+      <div class="paywall-plan" data-plan="squire" onclick="this.closest('.paywall-plans').querySelectorAll('.paywall-plan').forEach(p=>p.classList.remove('selected'));this.classList.add('selected')">
+        <div class="pp-left">
+          <div class="pp-name">Squire</div>
+          <div class="pp-desc">Core AI signals & sentiment</div>
+        </div>
+        <div class="pp-price">Free</div>
+      </div>
+      <div class="paywall-plan selected" data-plan="knight" onclick="this.closest('.paywall-plans').querySelectorAll('.paywall-plan').forEach(p=>p.classList.remove('selected'));this.classList.add('selected')">
+        <div class="pp-left">
+          <div class="pp-name" style="color:var(--gold);">Knight ⚔️</div>
+          <div class="pp-desc">Advanced signals + portfolio tracker</div>
+        </div>
+        <div class="pp-price">$19<span style="font-size:13px;color:var(--white-dim);">/mo</span></div>
+      </div>
+      <div class="paywall-plan" data-plan="king" onclick="this.closest('.paywall-plans').querySelectorAll('.paywall-plan').forEach(p=>p.classList.remove('selected'));this.classList.add('selected')">
+        <div class="pp-left">
+          <div class="pp-name">King 👑</div>
+          <div class="pp-desc">Full REX — every feature unlocked</div>
+        </div>
+        <div class="pp-price">$49<span style="font-size:13px;color:var(--white-dim);">/mo</span></div>
+      </div>
+    </div>
+
+    <div class="paywall-feats">
+      <div class="pf-item"><i class="ti ti-check"></i> AI signals with full reasoning</div>
+      <div class="pf-item"><i class="ti ti-check"></i> Portfolio tracker + P&L analysis</div>
+      <div class="pf-item"><i class="ti ti-check"></i> Real-time alerts across all markets</div>
+      <div class="pf-item"><i class="ti ti-check"></i> Cancel anytime — no contracts</div>
+    </div>
+
+    <button class="btn btn-gold btn-full" style="margin-bottom:14px;" onclick="alert('Payment integration coming soon! REX Trade is launching shortly. 👑')">
+      <i class="ti ti-crown"></i> Continue
+    </button>
+    <div class="paywall-disclaimer">Secure checkout · No hidden fees · Cancel anytime</div>
+  </div>
+</div>
+
+<style>
+/* Extra styles specific to this page */
+.news-item-card {
+  padding: 9px 11px;
+  background: var(--black-4);
+  border-radius: 6px;
+}
+.nic-headline { font-size: 12px; color: var(--white); margin-bottom: 4px; }
+.nic-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--white-dimmer); }
+</style>
+
+</body>
+</html>
